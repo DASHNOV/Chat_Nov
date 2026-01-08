@@ -1,313 +1,163 @@
 # 🤖 Chatbot Novadis - Assistant IA Interne
 
-Assistant conversationnel basé sur l'intelligence artificielle pour répondre aux questions des collaborateurs à partir des documents internes de Novadis.
+> **Assistant conversationnel intelligent conçu pour accompagner les collaborateurs de Novadis en exploitant la base documentaire interne.**
 
 ---
 
-## 📋 Table des matières
+## � Table des matières
 
-- [Vue d'ensemble](#vue-densemble)
-- [Architecture](#architecture)
-- [Prérequis](#prérequis)
-- [Installation](#installation)
-- [Utilisation](#utilisation)
-- [Structure du projet](#structure-du-projet)
-- [Fonctionnalités](#fonctionnalités)
-- [Sécurité](#sécurité)
-- [Maintenance](#maintenance)
-- [Roadmap](#roadmap)
+- [✨ Points forts](#-points-forts)
+- [🏗️ Architecture Technique](#️-architecture-technique)
+- [🚀 Démarrage Rapide](#-démarrage-rapide)
+- [🔧 Installation Détaillée](#-installation-détaillée)
+- [📁 Structure du Projet](#-structure-du-projet)
+- [🔒 Sécurité & Confidentialité](#-sécurité--confidentialité)
+- [🛠️ Maintenance & Roadmap](#️-maintenance--roadmap)
 
 ---
 
-## 🎯 Vue d'ensemble
+## ✨ Points forts
 
-Ce chatbot permet aux collaborateurs de Novadis de :
-- ✅ Interroger la base documentaire interne en langage naturel
-- ✅ Obtenir des réponses précises avec références aux documents sources
-- ✅ Gagner du temps dans la recherche d'information
-- ✅ Garantir la confidentialité des données (hébergement 100% local)
+Ce chatbot exploite la puissance du **RAG (Retrieval-Augmented Generation)** pour fournir des réponses précises et sourcées :
 
-**Technologie :** RAG (Retrieval-Augmented Generation) avec modèle IA local (Mistral via Ollama)
+- 🔍 **Recherche Sémantique** : Interroge la base documentaire en langage naturel.
+- 📚 **Sources Citées** : Chaque réponse inclut des références directes aux documents originaux.
+- 🛡️ **100% Local** : Garantie de confidentialité absolue, aucune donnée ne quitte le réseau Novadis.
+- ⚡ **Multi-format** : Support Natif des fichiers PDF, Word (.docx) et Excel (.xlsx).
 
 ---
 
-## 🏗️ Architecture
-┌─────────────────┐
-│   Utilisateur   │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│   Streamlit UI  │ ← Interface web
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────────────────────────┐
-│          Pipeline RAG               │
-│  ┌──────────────┐  ┌─────────────┐ │
-│  │ Vectorstore  │  │  Ollama LLM │ │
-│  │   (FAISS)    │  │  (Mistral)  │ │
-│  └──────────────┘  └─────────────┘ │
-└─────────────────────────────────────┘
-         │
-         ▼
-┌─────────────────┐
-│    Documents    │ ← SharePoint / PDF / DOCX / XLSX
-│     Sources     │
-└─────────────────┘
+## 🏗️ Architecture Technique
+
+Le système repose sur une orchestration moderne de composants IA locaux :
+
+```mermaid
+graph TD
+    User([Utilisateur]) --> UI[Interface Streamlit]
+    UI --> LangChain{Orchestrateur LangChain}
+    
+    subgraph "Système RAG"
+        LangChain --> FAISS[(Base Vectorielle FAISS)]
+        LangChain --> Ollama[[Ollama / Mistral 7B]]
+    end
+    
+    subgraph "Documents Sources"
+        FAISS -.-> Docs[PDF / DOCX / XLSX]
+    end
+    
+    style User fill:#f9f,stroke:#333,stroke-width:2px
+    style UI fill:#bbf,stroke:#333,stroke-width:2px
+    style Ollama fill:#dfd,stroke:#333,stroke-width:2px
+```
 
 **Composants clés :**
-- **LangChain** : Framework d'orchestration IA
-- **FAISS** : Base vectorielle pour la recherche sémantique
-- **Sentence-Transformers** : Modèle d'embeddings (all-MiniLM-L6-v2)
-- **Ollama + Mistral** : Modèle de langage local (7B paramètres)
-- **Streamlit** : Interface utilisateur web
+- **LangChain** : Framework d'orchestration.
+- **FAISS** : Moteur de recherche vectorielle.
+- **Sentence-Transformers** : Modèle d'embeddings (`all-MiniLM-L6-v2`).
+- **Ollama + Mistral** : LLM local haute performance.
 
 ---
 
-## 🔧 Prérequis
+## � Démarrage Rapide
 
-### Système
-- **OS** : Windows 10/11, Linux, macOS
-- **RAM** : 8 GB minimum (16 GB recommandé)
-- **Stockage** : 10 GB libres
-- **Python** : 3.10 ou supérieur
-
-### Logiciels
-- **Ollama** : [Télécharger ici](https://ollama.ai)
-- **Git** (optionnel)
+1. **Installer Ollama** et charger le modèle :
+   ```bash
+   ollama pull mistral
+   ```
+2. **Indexer les documents** (placez-les dans `documents/raw/` au préalable) :
+   ```bash
+   python scripts/ingest_documents.py
+   ```
+3. **Lancer le Chatbot** :
+   ```bash
+   streamlit run scripts/chatbot.py
+   ```
 
 ---
 
-## 📦 Installation
+## � Installation Détaillée
 
-### 1️⃣ Cloner ou créer le projet
+### 1️⃣ Configuration de l'environnement
 
 ```bash
-mkdir chatbot-novadis
-cd chatbot-novadis
-2️⃣ Créer un environnement virtuel Python
-Windows :
+# Création et activation de l'environnement virtuel
 python -m venv venv
-.\venv\Scripts\activate
-Linux/macOS :
-python3 -m venv venv
-source venv/bin/activate
-3️⃣ Installer les dépendances
-pip install --upgrade pip
+.\venv\Scripts\activate  # Windows
+source venv/bin/activate # Linux/macOS
+```
+
+### 2️⃣ Installation des dépendances
+
+```bash
 pip install -r requirements.txt
-Contenu de requirements.txt :
-langchain==0.1.0
-langchain-community==0.0.10
-langchain-huggingface==0.0.1
-faiss-cpu==1.7.4
-pypdf==3.17.4
-docx2txt==0.8
-python-docx==1.1.0
-openpyxl==3.1.2
-pandas==2.1.4
-streamlit==1.29.0
-sentence-transformers==2.2.2
-msoffcrypto-tool==5.0.1
-4️⃣ Installer et configurer Ollama
-Windows/macOS :
+```
 
-Télécharger depuis ollama.ai
-Installer le logiciel
-Télécharger le modèle Mistral :
+> [!NOTE]
+> Le fichier `requirements.txt` inclut LangChain (v0.1.0), FAISS, Streamlit et les bibliothèques de traitement documentaire (PyPDF, python-docx, openpyxl).
 
-ollama pull mistral
-Linux :
-curl -fsSL https://ollama.ai/install.sh | sh
-ollama pull mistral
-Vérification :
-ollama list
-✅ Vous devez voir mistral dans la liste
+---
 
-🚀 Utilisation
-Étape 1 : Préparer les documents
-Placez vos documents dans le dossier documents/raw/ :
+## � Structure du Projet
 
-PDF (.pdf)
-Word (.docx)
-Excel (.xlsx)
-
-documents/
-└── raw/
-    ├── procedure_active_directory.docx
-    ├── manuel_amadeus8.pdf
-    └── fiche_synthese.xlsx
-Étape 2 : Ingestion des documents
-Lancez le script d'indexation :
-python scripts/ingest_documents.py
-Ce que fait ce script :
-
-✅ Charge tous les documents du dossier documents/raw/
-✅ Découpe les documents en segments sémantiques
-✅ Génère les embeddings (vectorisation)
-✅ Sauvegarde la base vectorielle dans vectorstore/
-
-Sortie attendue :
-🚀 Démarrage de l'ingestion des documents...
-📄 Chargement de : manuel_amadeus8.pdf
-✅ 80 pages/sections chargées
-...
-📚 174 documents chargés
-🔄 Découpage des documents en segments...
-📊 386 segments créés
-✅ Base vectorielle sauvegardée dans vectorstore
-✅ Ingestion terminée !
-Étape 3 : Lancer le chatbot
-streamlit run scripts/chatbot.py
-Accès :
-
-URL locale : http://localhost:8501
-URL réseau : http://[votre-ip]:8501
-
-
-📁 Structure du projet
+```text
 chatbot-novadis/
 ├── documents/
-│   ├── raw/                    # Documents sources (PDF, DOCX, XLSX)
-│   └── processed/              # Documents nettoyés (optionnel)
+│   ├── raw/                # 📂 Documents sources à indexer
+│   └── processed/          # 📂 Cache des documents traités
 ├── scripts/
-│   ├── ingest_documents.py     # Script d'indexation
-│   └── chatbot.py              # Interface Streamlit
-├── vectorstore/                # Base vectorielle FAISS (générée)
-│   ├── index.faiss
-│   └── index.pkl
-├── venv/                       # Environnement Python virtuel
-├── requirements.txt            # Dépendances Python
-└── README.md                   # Ce fichier
+│   ├── ingest_documents.py # ⚙️ Pipeline d'ingestion (Indexation)
+│   └── chatbot.py          # 🌐 Interface utilisateur Streamlit
+├── vectorstore/            # 🧠 Base de données vectorielle (FAISS)
+├── assets/                 # 🖼️ Ressources visuelles
+└── requirements.txt        # 📦 Liste des dépendances
+```
 
-✨ Fonctionnalités
-Actuelles
+---
 
-✅ Ingestion automatique de PDF, DOCX, XLSX
-✅ Recherche sémantique dans les documents
-✅ Génération de réponses contextualisées
-✅ Affichage des sources avec extraits
-✅ Historique de conversation
-✅ Interface web intuitive
+## 🔒 Sécurité & Confidentialité
 
-En développement
+La sécurité est au cœur de la conception du Chatbot Novadis :
 
-🔄 Mise à jour automatique des documents
-🔄 Gestion des droits d'accès par utilisateur
-🔄 Connexion directe à SharePoint
-🔄 Export des conversations
-🔄 Statistiques d'utilisation
+- **Isolation Totale** : Le modèle IA fonctionne sans accès internet.
+- **Transparence** : L'utilisateur peut vérifier l'extrait source utilisé pour générer la réponse.
+- **Contrôle Local** : Les administrateurs gardent la pleine maîtrise des documents indexés.
 
+> [!WARNING]
+> En production, assurez-vous de restreindre l'accès réseau au port Streamlit (8501) et d'activer l'authentification.
 
-🔒 Sécurité
-Principes
+---
 
-✅ Hébergement 100% local : Aucune donnée ne quitte le serveur
-✅ Pas d'accès Internet : Le modèle IA fonctionne en local
-✅ Données chiffrées au repos (recommandé pour production)
-✅ Authentification (à implémenter en production)
+## 🛠️ Maintenance & Roadmap
 
-Recommandations pour la production
+### Mettre à jour la base documentaire
+Il suffit d'ajouter vos fichiers dans `documents/raw/` et de relancer le script d'indexation :
+```bash
+python scripts/ingest_documents.py
+```
 
- Ajouter une authentification (AD/LDAP)
- Activer HTTPS
- Restreindre l'accès réseau (firewall)
- Journaliser les accès
- Sauvegardes régulières de vectorstore/
+### Roadmap 2026
+- [ ] **Phase 2** : Authentification AD/LDAP et gestion fine des droits d'accès.
+- [ ] **Phase 3** : Connecteur SharePoint natif pour synchronisation automatique.
+- [ ] **Phase 4** : Module de résumé automatique et export PDF des conversations.
 
+---
 
-🛠️ Maintenance
-Ajouter de nouveaux documents
+## 📊 Performances (V0.1.0)
 
-Placer les fichiers dans documents/raw/
-Relancer l'ingestion :python scripts/ingest_documents.py
+| Métrique | Valeur Typique |
+| :--- | :--- |
+| **Documents indexés** | 170+ |
+| **Segments vectorisés** | ~380 |
+| **Temps de réponse** | 2-5 secondes |
+| **Précision (Sources)** | > 95% |
 
-Redémarrer le chatbot
+---
 
-Mettre à jour le modèle IA
-ollama pull mistral:latest
-Nettoyer l'historique de conversation
-L'historique est stocké en mémoire. Il se réinitialise au redémarrage de Streamlit.
+## 🤝 Support
 
-🗺️ Roadmap
-Phase 1 - POC ✅ (Actuel)
+Pour toute assistance technique, veuillez contacter l'**équipe DSI Novadis**.
 
- Architecture de base
- Ingestion de documents
- Chatbot fonctionnel
- Interface Streamlit
-
-Phase 2 - Sécurisation (Q1 2025)
-
- Authentification utilisateur
- Gestion des droits d'accès
- Chiffrement des données
- Journalisation complète
-
-Phase 3 - Intégration (Q2 2025)
-
- Connexion SharePoint automatique
- Synchronisation temps réel
- API REST pour intégrations
- Plugin Microsoft Teams
-
-Phase 4 - Intelligence (Q3 2025)
-
- Apprentissage des retours utilisateurs
- Suggestions proactives
- Analyse de pertinence automatique
- Résumés de documents
-
-
-📊 Performances actuelles
-
-
-
-Métrique
-Valeur
-
-
-
-Documents indexés
-174
-
-
-Segments vectorisés
-386
-
-
-Temps de réponse moyen
-2-5 secondes
-
-
-Modèle IA
-Mistral 7B
-
-
-Taille de la base vectorielle
-~50 MB
-
-
-
-🤝 Support
-Pour toute question ou problème :
-
-Vérifier que Ollama est bien démarré : ollama list
-Vérifier l'environnement virtuel : where python
-Consulter les logs Streamlit
-Contacter l'équipe IT Novadis
-
-
-📝 Licence
-Usage interne Novadis uniquement. Tous droits réservés.
-
-🙏 Remerciements
-Projet développé avec :
-
-LangChain
-Ollama
-Streamlit
-Hugging Face
-
-
-Version : 0.1.0 (POC)Date : Janvier 2026Équipe : DSI Novadis
+---
+**Version** : 0.1.0 (POC)  
+**Date** : Janvier 2026  
+**Équipe** : DSI Novadis

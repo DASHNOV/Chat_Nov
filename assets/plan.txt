@@ -1,0 +1,118 @@
+📘 Plan de projet
+Mise en place d’un chatbot IA interne sécurisé
+1. Contexte et enjeux
+L’entreprise dispose d’un volume croissant de documents internes (procédures, instructions, politiques, documents qualité, RH, IT).
+L’accès à l’information repose actuellement sur :
+la recherche manuelle,
+la connaissance individuelle,
+des échanges informels.
+Cette situation entraîne :
+une perte de temps,
+un risque d’erreur ou d’interprétation,
+une dépendance à certaines personnes clés.
+Le projet vise à structurer l’accès à l’information interne à l’aide d’un chatbot IA maîtrisé.
+2. Objectifs du projet
+2.1 Objectif principal
+Mettre à disposition des collaborateurs un assistant conversationnel interne, capable de fournir des réponses fiables à partir des documents de l’entreprise, sans exposition des données à l’extérieur.
+2.2 Objectifs secondaires
+Améliorer l’accessibilité des documents internes
+Réduire le temps de recherche d’information
+Harmoniser les réponses aux questions récurrentes
+Sécuriser l’usage de l’IA dans un cadre maîtrisé
+Faciliter l’intégration des nouveaux collaborateurs
+3. Périmètre du projet
+3.1 Inclus dans le périmètre
+Chatbot IA interne (on-premise)
+Base documentaire issue de SharePoint
+Accès restreint aux utilisateurs internes
+Journalisation des échanges (sans données sensibles)
+Gestion des rôles et profils utilisateurs
+Phase pilote (POC)
+3.2 Hors périmètre
+IA décisionnelle ou automatisation de processus
+Connexion à Internet ou sources externes
+Utilisation de services cloud publics
+Entraînement du modèle sur des données internes
+Remplacement des référents métiers
+4. Parties prenantes
+Rôle
+Responsabilités
+Sponsor
+Validation stratégique, arbitrage
+Chef de projet
+Pilotage global du projet
+DSI / IT
+Infrastructure, sécurité, maintenance
+Référents métiers
+Validation des contenus
+Qualité / RGPD
+Conformité réglementaire
+Utilisateurs pilotes
+Tests et retours terrain
+5. Architecture fonctionnelle (principe)
+Modèle de langage installé localement
+Base documentaire indexée (documents SharePoint)
+Moteur de recherche sémantique (RAG)
+Interface utilisateur interne
+Aucun échange avec des services externes
+👉 Toutes les données restent dans le SI de l’entreprise.
+6. Sécurité et conformité
+6.1 Principes de sécurité
+Hébergement on-premise
+Accès restreint par authentification interne
+Aucune transmission de données à l’extérieur
+Journalisation contrôlée
+Séparation des environnements (test / production)
+6.2 Conformité RGPD
+Données limitées aux documents internes
+Pas de données personnelles exploitées hors cadre
+Droit à la suppression des contenus
+Transparence sur le fonctionnement du chatbot
+7. Déroulement du projet
+Phase 1 – Cadrage (2–3 semaines)
+Définition des cas d’usage prioritaires
+Sélection du périmètre documentaire
+Identification des utilisateurs pilotes
+Validation des règles de gouvernance
+Phase 2 – Mise en place technique (3–4 semaines)
+Installation de l’infrastructure
+Déploiement du modèle IA local
+Indexation initiale des documents
+Configuration des règles de sécurité
+Phase 3 – Phase pilote (POC) (4–6 semaines)
+Tests utilisateurs
+Collecte des retours
+Ajustement des réponses
+Amélioration de la pertinence
+Phase 4 – Évaluation et décision
+Analyse des bénéfices
+Validation des indicateurs
+Décision de généralisation ou d’ajustement
+8. Indicateurs de réussite (KPI)
+Taux d’utilisation du chatbot
+Taux de réponses jugées pertinentes
+Temps moyen de recherche d’information
+Satisfaction des utilisateurs pilotes
+Réduction des sollicitations répétitives
+9. Risques et mesures associées
+Risque
+Mesure
+Réponses imprécises
+Limitation aux documents validés
+Mauvaise adoption
+Formation et communication
+Crainte sur la sécurité
+Transparence technique
+Surcharge documentaire
+Périmètre restreint au départ
+10. Gouvernance et évolution
+Comité de suivi régulier
+Mise à jour périodique des documents indexés
+Ajout progressif de nouveaux périmètres
+Amélioration continue des règles métier
+11. Conclusion
+Ce projet vise à :
+améliorer l’efficacité opérationnelle,
+sécuriser l’usage de l’IA,
+valoriser le capital documentaire existant.
+Il s’agit d’un outil d’assistance interne, contrôlé, évolutif et aligné avec les exigences de l’entreprise.
